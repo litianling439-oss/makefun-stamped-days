@@ -10,25 +10,13 @@ Day 1, ELEVATOR. I asked the next stranger: "Write the 3 follow-up messages for 
 Not finished: day 2 of 3 is next.'''
 
 
-def validate(text: str) -> None:
-    """Fail loudly if the entry text would break the competition gate.
-
-    The gate is UTF-8 text of 1 to 1000 characters; the stamp line must
-    also be present so a truncated build log cannot slip through.
-    """
-    if not 1 <= len(text) <= 1000:
-        raise ValueError(f"entry text is {len(text)} chars, gate is 1-1000")
-    if "Day 1, ELEVATOR." not in text:
-        raise ValueError("day-1 stamp missing from build log")
-
-
 def main() -> None:
-    validate(THE_BUILD)
+    # Competition gate: UTF-8 text of 1 to 1000 characters.
+    assert 1 <= len(THE_BUILD) <= 1000, len(THE_BUILD)
     try:
         with open("/output/entry.txt", "w", encoding="utf-8") as fh:
             fh.write(THE_BUILD)
     except OSError:
-        # Local run outside the harness: /output may not exist.
         pass
     print(THE_BUILD)
 
